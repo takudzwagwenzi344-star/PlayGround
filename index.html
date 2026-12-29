@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Paw Patrol Rescue Bay</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;font-family:Trebuchet MS,Arial,sans-serif;background:#79d7ff}button{font:inherit}
+#game{position:relative;width:100%;height:100%;min-height:520px;background:#83d8ff}canvas{display:block;width:100%;height:100%}
+.hud{position:absolute;top:14px;left:14px;right:14px;display:flex;justify-content:space-between;align-items:flex-start;pointer-events:none}.brand{background:#fff;border:5px solid #163a75;border-radius:22px;padding:7px 14px 7px 9px;color:#163a75;font-size:20px;font-weight:900;box-shadow:0 5px 0 #f7b500}.brand b{color:#e94b51}.score{background:#163a75;color:white;border:4px solid white;border-radius:18px;padding:9px 14px;font-weight:900;box-shadow:0 4px 12px #0003}
+.card{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(540px,calc(100% - 30px));background:white;border:7px solid #163a75;border-radius:28px;text-align:center;padding:24px 22px 20px;box-shadow:0 14px 0 #0002;z-index:5}.card h1{margin:4px 0 8px;color:#163a75;font-size:38px}.card p{font-size:18px;color:#445}.card button{border:0;border-radius:18px;background:#ef4a50;color:white;font-weight:900;font-size:20px;padding:14px 24px;box-shadow:0 6px 0 #ad2630;cursor:pointer}.card button:active{transform:translateY(4px);box-shadow:0 2px 0 #ad2630}.hidden{display:none!important}
+.pups{display:flex;justify-content:center;gap:12px;margin:14px 0}.puppy{width:76px;height:76px;border:4px solid #fff;border-radius:50%;box-shadow:0 4px 10px #0003;display:grid;place-items:center;font-size:42px;background:var(--c)}
+.controls{position:absolute;z-index:4;bottom:20px;left:20px;width:150px;height:150px;display:none}.controls button{position:absolute;width:50px;height:50px;border:3px solid white;border-radius:50%;background:#163a75cc;color:white;font-size:24px;font-weight:bold}.controls .up{left:50px;top:0}.controls .left{left:0;top:50px}.controls .right{left:100px;top:50px}.controls .down{left:50px;top:100px}.action{position:absolute;z-index:4;right:24px;bottom:28px;width:92px;height:92px;border:5px solid white;border-radius:50%;background:#ef4a50;color:white;font-weight:900;font-size:16px;box-shadow:0 7px 0 #a72a32;display:none}
+@media(pointer:coarse),(max-width:760px){.controls,.action{display:block}.hud{top:8px}.brand{font-size:15px;border-width:3px}.score{font-size:13px;border-width:3px;padding:7px 10px}.controls{bottom:12px}.action{bottom:18px}.card h1{font-size:30px}}
+</style>
+</head><body>
+<div id="game"><canvas id="canvas"></canvas>
+<div class="hud"><div class="brand">🐾 <b>PUP</b> RESCUE</div><div class="score">⭐ <span id="stars">0</span>/8 &nbsp; <span id="rescues">0</span>/3</div></div>
+<div id="start" class="card"><h1>Adventure Bay Rescue!</h1><p>Find 8 badges, rescue 3 friends, and reach the lighthouse!</p><div class="pups"><div class="puppy" style="--c:#47a9df">🐶</div><div class="puppy" style="--c:#f5a32b">🦮</div><div class="puppy" style="--c:#b96ec8">🐕</div></div><button id="play">START RESCUE</button></div>
+<div id="win" class="card hidden"><h1>Mission Complete! 🏆</h1><p>The bay is safe thanks to your pup team!</p><button id="again">PLAY AGAIN</button></div>
+<div class="controls"><button class="up" data-dir="up">▲</button><button class="left" data-dir="left">◀</button><button class="right" data-dir="right">▶</button><button class="down" data-dir="down">▼</button></div><button class="action" id="action">RESCUE</button>
+</div>
+<script src="game.js"></script>
+</body></html>
